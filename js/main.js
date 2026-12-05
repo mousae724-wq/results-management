@@ -78,4 +78,19 @@ document.getElementById('mercyBtn').addEventListener('click', () => {
       status = 'ناجح';
       mercyApplied = 'نعم (+' + (50 - s.avg).toFixed(1) + ')';
       reason = 'تم رفع الدرجة للنجاح بلجنة الرأفة';
-    } else
+    } else {
+      status = 'راسب';
+      reason = 'راسب - المتوسط أقل من 45 ولا تطبق الرأفة';
+    }
+
+    html += `
+      <div class="student-card">
+        <strong>${s.name}</strong> - الحضور: ${s.att}%<br>
+        <small>المتوسط الأصلي: ${s.avg} | المتوسط النهائي: ${finalAvg} | الرأفة: ${mercyApplied}</small><br>
+        <span class="badge ${status === 'ناجح' ? 'bg-success' : 'bg-danger'}">${status}</span>
+        <small> ${reason}</small>
+      </div>
+    `;
+  });
+  reportDiv.innerHTML = html;
+});
